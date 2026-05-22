@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>מבחן זהירות בדרכים</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section id="home-screen" class="screen active" aria-labelledby="home-title">
+        <div class="home-layout">
+          <div class="hero-copy">
+            <p class="eyebrow">תרגול ידע ובטיחות</p>
+            <h1 id="home-title">מבחן זהירות בדרכים</h1>
+            <p class="intro">
+              30 שאלות בעברית, 30 דקות, ותוצאה מלאה בסיום עם פירוט של תשובות נכונות ושגויות.
+            </p>
+            <div class="home-actions">
+              <button id="start-btn" class="primary-btn" type="button" disabled>
+                התחל מבחן
+              </button>
+              <button id="guide-btn" class="secondary-btn" type="button">
+                מדריך וכללים
+              </button>
+            </div>
+            <p id="locked-note" class="locked-note">כדי להתחיל צריך לקרוא את המדריך ולאשר שהכללים ברורים.</p>
+          </div>
+          <div class="hero-visual" aria-hidden="true">
+            <canvas id="hero-canvas" width="720" height="520"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <section id="guide-screen" class="screen" aria-labelledby="guide-title">
+        <div class="panel guide-panel">
+          <div class="screen-heading">
+            <p class="eyebrow">לפני שמתחילים</p>
+            <h2 id="guide-title">כללי המבחן</h2>
+          </div>
+          <div class="guide-grid">
+            <article>
+              <span class="rule-number">1</span>
+              <h3>מבנה המבחן</h3>
+              <p>במבחן יש 30 שאלות על זהירות בדרכים. לכל שאלה יש ארבע אפשרויות: תשובה נכונה אחת ושלוש שגויות.</p>
+            </article>
+            <article>
+              <span class="rule-number">2</span>
+              <h3>זמן</h3>
+              <p>יש 30 דקות לסיים את כל השאלות. כשהזמן נגמר, המבחן נשלח אוטומטית.</p>
+            </article>
+            <article>
+              <span class="rule-number">3</span>
+              <h3>מעבר בין שאלות</h3>
+              <p>אפשר לעבור קדימה ואחורה, לשנות תשובה, ולראות כמה שאלות כבר נענו.</p>
+            </article>
+            <article>
+              <span class="rule-number">4</span>
+              <h3>סיום ותוצאות</h3>
+              <p>בסיום תקבלו ציון מתוך 30, אחוז הצלחה, ופירוט של כל שאלה: מה סימנתם ומה התשובה הנכונה.</p>
+            </article>
+          </div>
+          <div class="guide-actions">
+            <button id="accept-guide-btn" class="primary-btn" type="button">קראתי והבנתי</button>
+            <button id="back-home-btn" class="text-btn" type="button">חזרה למסך הראשי</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="quiz-screen" class="screen" aria-labelledby="quiz-title">
+        <div class="quiz-topbar">
+          <div>
+            <p class="eyebrow">שאלה <span id="question-number">1</span> מתוך 30</p>
+            <h2 id="quiz-title">מבחן פעיל</h2>
+          </div>
+          <div class="timer-card" aria-live="polite">
+            <span>זמן שנותר</span>
+            <strong id="timer">30:00</strong>
+          </div>
+        </div>
+
+        <div class="quiz-layout">
+          <aside class="progress-panel" aria-label="התקדמות">
+            <div class="progress-header">
+              <span id="answered-count">0</span>
+              <span>שאלות נענו</span>
+            </div>
+            <div id="question-dots" class="question-dots"></div>
+          </aside>
+
+          <article class="question-card">
+            <div class="question-art">
+              <canvas id="question-canvas" width="760" height="330"></canvas>
+            </div>
+            <div class="question-content">
+              <p id="question-topic" class="topic-pill"></p>
+              <h3 id="question-text"></h3>
+              <div id="answers" class="answers"></div>
+            </div>
+            <div class="quiz-actions">
+              <button id="prev-btn" class="secondary-btn" type="button">הקודם</button>
+              <button id="next-btn" class="secondary-btn" type="button">הבא</button>
+              <button id="finish-btn" class="primary-btn" type="button">סיים מבחן</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="results-screen" class="screen" aria-labelledby="results-title">
+        <div class="panel results-panel">
+          <div class="results-hero">
+            <div>
+              <p class="eyebrow">סיכום מבחן</p>
+              <h2 id="results-title">התוצאה שלך</h2>
+              <p id="result-message"></p>
+            </div>
+            <div class="score-ring">
+              <strong id="score-text">0/30</strong>
+              <span id="percent-text">0%</span>
+            </div>
+          </div>
+          <div class="results-stats">
+            <div><strong id="right-count">0</strong><span>נכונות</span></div>
+            <div><strong id="wrong-count">0</strong><span>שגויות/לא נענו</span></div>
+            <div><strong id="time-used">00:00</strong><span>זמן שימוש</span></div>
+          </div>
+          <div id="review-list" class="review-list"></div>
+          <div class="guide-actions">
+            <button id="restart-btn" class="primary-btn" type="button">נסה שוב</button>
+            <button id="results-home-btn" class="text-btn" type="button">חזרה למסך הראשי</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
